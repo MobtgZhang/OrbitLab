@@ -58,8 +58,25 @@ function [study, specification] = period_study()
                             {'Kepler prediction','RK45 section return'},'loglog');
   specification.reference_series = 1;
   specification.series_style = { {},{'Marker','o','MarkerSize',6,'LineStyle','none'} };
+  relative_error = abs(measured./predicted-1);
+  error_scale = 10^floor(log10(max(eps,max(relative_error))));
+  residual = line_view('','Relative period error','Semimajor axis [DU]', ...
+                       sprintf('|T measured / T exact - 1| [× 10^%d]',round(log10(error_scale))), ...
+                       semimajor,relative_error/error_scale,{},'semilogx');
+  residual.color_indices = 2;
+  residual.series_style = {{'LineWidth',1.8,'Marker','o','MarkerSize',4.5}};
+  residual.x_limits = [min(semimajor)/1.12,max(semimajor)*1.12];
+  residual.y_limits = [0,1.15*max(error_scale,max(relative_error))/error_scale];
+  residual.x_ticks = [0.5,1,2,4];
+  residual.x_tick_labels = {'0.5','1','2','4'};
+  specification.x_limits = residual.x_limits;
+  specification.x_ticks = residual.x_ticks;
+  specification.x_tick_labels = residual.x_tick_labels;
+  specification.legend_location = 'northwest';
+  specification = struct('id','third_law','panels',{{specification,residual}}, ...
+                         'panel_positions',[.101,.14,.395,.751;.598,.14,.366,.751]);
   study = struct('semimajor',semimajor,'eccentricity',e,'predicted',predicted,'measured',measured, ...
-                 'slope',coefficients(1),'relative_error',abs(measured./predicted-1), ...
+                 'slope',coefficients(1),'relative_error',relative_error, ...
                  'circular_quarter_error',circular_quarter_error);
 endfunction
 
@@ -91,7 +108,9 @@ function [study, specification] = parabolic_limit()
                             [gap*distance(end,1)/gap(end),distance], ...
                             {'Unit-slope guide','Elliptic approach','Hyperbolic approach'},'loglog');
   specification.reference_series = 1;
-  specification.series_style = { {},{'Marker','o','LineStyle','none'},{'Marker','+'} };
+  specification.series_style = { {'LineWidth',1.35}, ...
+                                 {'Marker','o','MarkerSize',6.5,'LineStyle','none'}, ...
+                                 {'Marker','+','MarkerSize',4.5,'LineStyle','none'} };
   study = struct('eccentricity_gap',gap,'elapsed',elapsed,'position_difference',distance, ...
                  'velocity_difference',speed,'position_slopes',[fit_ellipse(1),fit_hyperbola(1)]);
 endfunction

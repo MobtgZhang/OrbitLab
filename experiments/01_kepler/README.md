@@ -15,7 +15,7 @@ make run LAB=kepler
 octave-cli --quiet --eval "startup; r=orbitlab('kepler',struct('area_eccentricity',0.9,'sector_count',12,'theme','dark','formats',{{'png','svg','pdf'}})); disp(r.directory);"
 ```
 
-Run `run_experiment()` from this directory for a standalone entry point. Static PNGs are 2560 × 1600 px. SVG and PDF are available for vector export. The area study accepts `area_eccentricity` in `[0,0.95]` and `sector_count` from 4 to 24. The circular control integrates `periods=20` with maximum fixed step `dt=0.02` TU by default. Set `animate=true` to export an MP4 of the four conics on a common time grid. Set `plot=false` for a data-only run.
+Run `run_experiment()` from this directory for a standalone entry point. Static PNGs are 3200 px wide. SVG and PDF are available for vector export. The area study accepts `area_eccentricity` in `[0,0.95]` and `sector_count` from 4 to 24. The circular control integrates `periods=20` with maximum fixed step `dt=0.02` TU by default. Set `animate=true` to export an MP4 of the four conics on a common time grid. Set `plot=false` for a data-only run.
 
 ## Read the Figures in Order
 
@@ -26,9 +26,9 @@ Run `run_experiment()` from this directory for a standalone entry point. Static 
 | `inclination` | The blue and teal planes meet along the node line. Solid and dashed teal arcs show the portions of one orbit above and below the reference plane. The upper-right section displays the true $i=45^\circ$ and the lower-right face-on view shows $\omega$ and $\nu$. The arc for $\Omega$ lies in the reference plane of the main view. |
 | `hodograph` | Rescale velocity by $\sqrt{\mu/p}$. Every conic traces a unit circle or an arc of one, with center at $(0,e)$. |
 | `roots`, `conditioning` | The first map shows relative backward error, with a display floor of `eps/4`. The second shows the growth of $dE/dM$ as $e\to 1$ and $M\to0$. Both use the same logarithmic grid. |
-| `third_law` | RK45 return times from the ascending section lie on the predicted power law. A log-log fit reports the measured exponent. |
+| `third_law` | Compare the RK45 return times and fitted exponent with Kepler's power law on the left. The right panel shows the relative period residual that the overlay cannot resolve. |
 | `parabolic_limit` | At fixed periapsis and flight time, elliptic and hyperbolic positions converge linearly in $|e-1|$ to the parabolic trajectory. |
-| `verlet_errors`, `verlet_phase`, `verlet_orbit` | Compare position error, conservation, and the accumulated angle lag. The equal-scale planar overlay shows how closely the orbital shapes agree. |
+| `verlet_errors`, `verlet_phase`, `verlet_orbit` | Compare position error, conservation, and the accumulated angle lag. Read the signed radial deviation beside the equal-scale orbit overlay rather than inferring it from overlapping curves. |
 
 ## Measurements and Limits
 

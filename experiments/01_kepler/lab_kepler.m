@@ -54,6 +54,17 @@ function [study, views] = circular_verlet(config)
                           'x [DU]','y [DU]',num2cell([position(:,1),exact(:,1)],1), ...
                           [position(:,2),exact(:,2)],{'Verlet','Exact'},'orbit');
   orbit_view.reference_series = 2;
+  orbit_view.series_style = {{'LineWidth',2.4},{'LineWidth',1.2,'LineStyle','--'}};
+  orbit_view.legend_location = 'northeast';
+  orbit_view.x_limits = [-1.12,1.12];
+  orbit_view.y_limits = orbit_view.x_limits;
+  orbit_view.x_ticks = -1:.5:1;
+  orbit_view.y_ticks = orbit_view.x_ticks;
+  radial = line_view('','Radial deviation (not magnified on the orbit)','Time [orbital periods]', ...
+                     'Radius minus exact radius [DU]',periods,radius_error,{},'line');
+  radial.series_style = {{'LineWidth',1.9}};
+  orbit_view = struct('id','verlet_orbit','panels',{{orbit_view,radial}}, ...
+                      'panel_positions',[.085,.134,.393,.745;.590,.134,.375,.745]);
   phase_view = line_view('verlet_phase','Verlet phase lag and radial error', ...
                           'Time [orbital periods]','Error magnitude',periods, ...
                           max(eps,abs([phase_error,radius_error])),{'Phase [rad]','Radius [DU]'},'semilogy');
