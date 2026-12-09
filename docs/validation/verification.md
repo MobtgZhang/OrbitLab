@@ -36,6 +36,8 @@ The [N-body verification](../../experiments/03_nbody/expected_results.md) record
 
 The [Chaos verification](../../experiments/04_chaos/expected_results.md) records section conservation, stretching-window sensitivity, matched-step and sampled-grid agreements, and terminal event checks for the selected neighboring states. The horizon diagnostic counts observed terminal events in the second half of the run while keeping the integration schedule fixed.
 
+The [Lagrange verification](../../experiments/05_lagrange/expected_results.md) separates equilibrium-force residuals, closed-orbit errors, and instability. Compare the Routh spectrum to the characteristic roots, the neck widths to a local saddle expansion, and the STM to independently propagated initial-condition differences. The symplectic and reciprocal-pair checks use the rotating-velocity form. The JPL comparison checks reference orbits, not ephemeris truth or the newly continued family.
+
 ## Independent References and Refinement
 
 The Kepler checks use exact coordinate formulas for the circular orbit and separate anomaly clocks for the general conics. The third-law check evaluates a continuously interpolated section return in a numerical integration. The area experiment compares both polygon wedges and the exact ellipse integral, whose errors probe arc discretization and inversion, respectively. The [Kepler verification record](../../experiments/01_kepler/expected_results.md) gives the grids, measured errors and tolerances.
@@ -44,6 +46,6 @@ Global position, invariant drift and phase are distinct diagnostics. Use a fixed
 
 ## Workflow Checks
 
-- PNG, SVG, PDF, CSV, and MAT exports are exercised by the integration suite. The Kepler PNG test reads the decoded image to check its 2560 × 1600 dimensions and dark canvas color. A deliberately failing BIST returned a nonzero Make exit status. `make gallery` produces static figures and an MP4 for each laboratory. The Qt workbench has a local virtual-display smoke test for selecting a lab, running it, and exporting a figure.
+- PNG, SVG, PDF, CSV, and MAT exports are exercised by the integration suite. The Kepler PNG test reads the decoded image to check its 3200 × 2000 dimensions and dark canvas color. A deliberately failing BIST returned a nonzero Make exit status. `make gallery` produces static figures and an MP4 for each laboratory. The Qt workbench has a local virtual-display smoke test for selecting a lab, running it, and exporting a figure.
 - The Earth–Moon periodic-orbit catalog files and DE421 samples match their recorded SHA-256 digests. A mocked Horizons response passed the download, checksum, and vector import checks, and incomplete responses were rejected. Live Horizons requests timed out during verification. The default mission experiment uses the [bundled samples](../../data/reference/README.md).
 - The [GitHub Actions workflow](../../.github/workflows/octave-ci.yml) specifies an Ubuntu 26.04 container with the offline test and demo commands. The reference verification was executed locally and the hosted workflow has yet to be observed.

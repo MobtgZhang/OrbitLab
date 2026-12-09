@@ -117,6 +117,14 @@ At each size the benchmark shares one normalized equal-mass Gaussian cloud betwe
 
 The scattering callback returns inward collision-threshold functions and upward squared-distance derivative functions for both primaries. The propagator orders roots by time within each accepted step and truncates at the first terminal root. A smaller step cap and tighter tolerances give an independent refinement of the nominal encounter. Output stride changes which accepted states are retained. Events are checked on every accepted step and the endpoint is kept. [Mathematical derivations](../mathematics/nbody.md)
 
+## CR3BP periodic shooting and manifold sections
+
+`periodic_orbit` integrates 42 variables using `ode45`: the six-dimensional state followed by a column-major STM. Each Newton iteration propagates to the current half-period and solves a dense two- or three-variable linear system; its columns come from the STM and the terminal field. The initial `z0` (Halo) or `x0` (planar Lyapunov) is held fixed. A converged half-period is followed by a separate full-period pass at 301 output times; these are sampling times, not an integration step. Branch continuation resets `z0` and uses the previous solution and period without claiming to cross a turning point.
+
+For `orbit_manifolds`, real stable and unstable eigenvectors of the monodromy are first transported to each sample phase. The no-section call keeps the `ode45` trajectory sampling. With section gates, the signed adaptive RK45 propagator locates the first bracketed root of `x - x_gate` using cubic Hermite state interpolation and stops, recording the six-dimensional endpoint. Both signs of each direction are seeded, and a branch without an event retains its finite-horizon endpoint. This is a finite-segment approximation rather than a boundary-value computation of a global connection.
+
+The lab separately tests the tangent flow against state-only differences and checks the monodromy with the pulled-back symplectic form. See the [derivation](../mathematics/cr3bp.md) for the use of velocity instead of canonical momentum in the integrator.
+
 ## Fixed-Jacobi basin scans
 
 The regular launch grid lifts $(x,v_x)$ to the positive transverse branch using the Jacobi integral. The batched RK4 scan advances only active columns, checks their terminal conditions at fixed step endpoints, and computes peak Jacobi residuals on pre-event samples. An independently propagated companion provides the survivor FTLE. Renormalization windows divide the full horizon evenly, and step-halving comparisons preserve the window duration. The adaptive verification of two neighboring samples uses dense Hermite event location and the unmodified CR3BP field. [Derivations and scope](../mathematics/chaos.md#escape-absorption-and-resolution)

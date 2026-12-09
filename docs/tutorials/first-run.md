@@ -94,3 +94,18 @@ disp(pair.time_refinement);
 ```
 
 Set `run_directory` to the default Chaos Lab run path printed by Octave. Compare these event types with the corresponding cells in `refinement.png`. Then check how many different labels are encountered at larger initial separations in `boundary_structure.png`. The [chaos chapter](../mathematics/chaos.md) explains how the section coordinates recover the full launch state and how the atlas masks distinguish changes in time step, spatial sampling, and integration horizon.
+
+## Read the Lagrange Atlas
+
+Run `make run LAB=lagrange`. In `hill.png`, follow the allowed region near the Moon as $C_J$ decreases through $C_1$ and then $C_2$. In `manifolds.png`, follow the same stable or unstable color from the spatial plot to its first hits. These cuts use a different energy, the reference Halo's $C_J$, and the figure shows just positions on the cuts.
+
+```octave
+archive = load(fullfile(run_directory,'states.mat'),'data');
+data = archive.data;
+initial = horzcat(data.family.initial);
+disp([initial(3,:).', [data.family.period].', [data.family_checks.radius].']);
+left = data.manifolds([data.manifolds.gate] == 1);
+disp(vertcat(left.section_state));
+```
+
+Use the printed Lagrange run directory for `run_directory`. The third column of the first table can increase while every orbit still closes accurately. The displayed section states retain velocities, which the planar projection omits. See the [CR3BP derivation](../mathematics/cr3bp.md) for why these observations are compatible.

@@ -9,7 +9,7 @@
 | Separable dynamics | `propagate(rhs,y0,options,@(q) acceleration(q))` |
 | Orbital elements and analytic propagation | `state_to_elements(r,v,gm)`, `elements_to_state(elements,gm)`, `kepler_universal(r,v,elapsed,gm)` |
 | Boundary-value and circular transfers | `hohmann(r1,r2,gm)`, `lambert_solver(r1,r2,tof,gm,options)` |
-| Periodic orbits | `lagrange_points(mu)`, `periodic_orbit(seed,period,mu,family)`, `orbit_manifolds(orbit,phases,offset,duration)` |
+| Periodic orbits | `lagrange_points(mu)`, `periodic_orbit(seed,period,mu,family)`, `orbit_manifolds(orbit,phases,offset,duration[,gates])` |
 | Tests, benchmarks, and laboratories | `run_tests()`, `run_benchmarks(profile)`, `orbitlab(name,overrides)` |
 
 `system.positions` and `system.velocities` are N-by-3. The internal column is `[reshape(q.',[],1);reshape(v.',[],1)]`, with each body's coordinates adjacent. `result.y` stores states in rows. `result.positions` and `result.velocities` are N-by-3-by-T. `result.q` and `result.v` are T-by-N-by-3. `result.time` and `result.t` contain the same sample times. The model identifiers are `twobody`, `nbody`, `cr3bp`, and `perturbed`.
@@ -61,3 +61,9 @@ The N-Body archive includes baseline `simulate` results in `data.binary`, `data.
 The Chaos Lab stores normalized section coordinates and the corresponding runs under `data.return_study`. `crossings` has six state columns in CR3BP order. `owner` indexes the originating row of `seeds`, and `sections` stores each trajectory's event times and states. `poincare_section` appends an optional user event monitor after its own coordinate event, and returns only coordinate crossings in `section`. The propagation result keeps the entire event list, with index 1 reserved for the section.
 
 `data.atlas_study.overview`, `zoom`, and `refined` use `escape_basin` grids indexed as `(v_x row, x column)`. Codes 0 through 6 represent the time horizon, first and second primary absorption, negative and nonnegative x exits, missing section state, and numerical failure. `time` stores first sampled event time or the run horizon and uses `NaN` for codes 5 and 6. `ftle` is defined on resolved stretching calculations that reach the time horizon. `jacobi_residual` is the peak absolute residual over active steps. `step` and `renormalization_interval` report the effective, evenly divided windows. `witness` gives the independently refined orbit pair when one was found.
+
+## Lagrange Study Data
+
+- `data.geometry` contains the three sampled potential windows (rows are y, columns are x), the five critical Jacobi values in L1–L5 order, and analytic and numerical Routh results. Columns of `neck_half_width` and `quadratic_half_width` refer to L1 and L2; rows share the positive Jacobi deficit axis.
+- `data.halo`, `data.planar`, and each `data.family` member store `states` as N-by-6 rows and `stm` as N-by-36 rows; `reshape(orbit.stm(k,:),6,6)` reconstructs the derivative at sample `k`. `family_checks` aligns one-to-one with `family`. `halo_check` and `planar_check` also include catalog differences and independent state-only STM tests.
+- `data.manifolds` stores `phase` as a fraction of the parent period and `t` as signed elapsed propagation time. `gate` is 1 or 2 for a detected first hit at `data.gates(gate)`, and 0 for no hit. `section_state` contains the terminal N=1 state row or is empty. `side` refers to the signed eigenvector offset and does not by itself identify a destination; eigenvector signs are arbitrary.

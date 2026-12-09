@@ -1,6 +1,6 @@
 # Mathematical Models and Units
 
-[Kepler derivation](kepler.md) · [N-body derivations](nbody.md) · [Numerical methods](../algorithms/methods.md) · [Verification](../validation/verification.md)
+[Kepler derivation](kepler.md) · [N-body derivations](nbody.md) · [CR3BP and Lagrange orbits](cr3bp.md) · [Transfers, perturbations, resonance, and 1PN](flight-dynamics.md) · [Verification](../validation/verification.md)
 
 ## Inertial Gravity
 
@@ -26,6 +26,8 @@ $$
 Hamilton's equations give $\dot{\mathbf r}_i=\partial H/\partial\mathbf p_i$ and $\dot{\mathbf p}_i=-\partial H/\partial\mathbf r_i$. Internal forces cancel in pairs, so $d\sum_i\mathbf p_i/dt=0$. Pair torques cancel because their separation is parallel to the pair force. The mass-weighted center consequently moves in a straight line. Zero-mass tracers are evolved in the massive bodies' field without inserting $m_i=0$ into the canonical kinetic term. Softening bounds the near-contact force and changes both trajectories and energy. For a specified softening length, the energy diagnostic uses the corresponding softened potential.
 
 ## Rotating Three-Body Dynamics
+
+See the [CR3BP chapter](cr3bp.md) for the rotation from inertial coordinates, the saddle expansion at a neck, the Routh characteristic polynomial, the symmetry behind half-period shooting, and the symplectic structure of the monodromy in rotating velocity coordinates.
 
 The CR3BP uses a rotating barycentric frame. The primaries sit at $(-\mu,0,0)$ and $(1-\mu,0,0)$. Their distances to the test particle are $r_1$ and $r_2$. The effective potential and Jacobi invariant are
 
