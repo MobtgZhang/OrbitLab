@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use OrbitLab, please cite this software.
+title: OrbitLab
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Geng
+version: 1.0.0
+license: MIT
+repository-code: https://github.com/MobtgZhang/OrbitLab
+abstract: A reproducible GNU Octave laboratory for computational orbital mechanics and celestial dynamics.
