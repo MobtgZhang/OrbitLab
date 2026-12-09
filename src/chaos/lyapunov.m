@@ -12,6 +12,7 @@ function report = lyapunov(rhs, initial, offset, duration, interval, options)
   times = (1:count).'*duration/count;
   accumulated = zeros(count,1);
   increments = zeros(count,1);
+  distances = zeros(count,1);
   pair_rhs = @(time,pair) [rhs(time,pair(1:dimension));rhs(time,pair(dimension+1:end))];
   total = 0;
   options.t_end = 0;
@@ -25,9 +26,11 @@ function report = lyapunov(rhs, initial, offset, duration, interval, options)
     distance = norm(separation);
     if (distance == 0), error('OrbitLab:LyapunovUnderflow','Perturbed trajectories coincide'); endif
     increments(index) = log(distance/gap);
+    distances(index) = distance;
     total += increments(index);
     accumulated(index) = total/times(index);
     perturbed = state+gap*(separation/distance);
   endfor
-  report = struct('t',times,'exponent',accumulated,'log_growth',cumsum(increments),'renormalization_interval',duration/count);
+  report = struct('t',times,'exponent',accumulated,'log_growth',cumsum(increments), ...
+                  'segment_distance',distances,'initial_distance',gap,'renormalization_interval',duration/count);
 endfunction

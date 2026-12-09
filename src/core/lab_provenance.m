@@ -13,7 +13,8 @@ function [sources, context] = lab_provenance(lab, config)
       context = struct('epoch',2459001.5,'time_scale','TDB (solar system) and model time', ...
                        'frame','barycentric inertial','units','AU, Julian year, solar mass or normalized');
     case 'chaos'
-      sources = {catalog_manifest('earth-moon-halo-l1-n'),'https://doi.org/10.2307/2661357'};
+      sources = {catalog_manifest('earth-moon-halo-l1-n'),'https://doi.org/10.2307/2661357', ...
+                 'https://doi.org/10.1007/BF02128236','https://doi.org/10.1007/BF02128237'};
       context.frame = 'barycentric inertial (figure eight) and rotating (CR3BP)';
     case 'lagrange'
       sources = {catalog_manifest('earth-moon-halo-l1-n'),catalog_manifest('earth-moon-lyapunov-l1')};
