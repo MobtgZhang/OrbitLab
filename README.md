@@ -38,10 +38,10 @@ The optional Qt workbench accepts JSON configuration overrides, runs experiments
 
 | Laboratory | Measurements and outputs |
 | --- | --- |
-| [01 Kepler](experiments/01_kepler/README.md) | Conics, classical elements, universal propagation, circular Verlet demonstration |
+| [01 Kepler](experiments/01_kepler/README.md) | Conic geometry, equal-area sectors, orbital elements, hodographs, conditioning, measured periods, parabolic limit, Verlet phase error |
 | [02 Integrators](experiments/02_integrators/README.md) | Eight methods, convergence, conservation, cost, oscillator stability, periapsis accuracy |
-| [03 N-Body](experiments/03_nbody/README.md) | Binary, Earth–Moon, DE421 solar system, scattering, octree, cluster sampling study |
-| [04 Chaos](experiments/04_chaos/README.md) | Figure eight, FTLE, QR spectrum, Poincaré section, escape basin |
+| [03 N-Body](experiments/03_nbody/README.md) | Drifting binary, DE421 residuals, lunar tides, scattering, cluster collapse, octree error and cost |
+| [04 Chaos](experiments/04_chaos/README.md) | Figure-eight choreography, perturbation growth, QR spectrum, lunar return map, escape-boundary zoom and verified neighboring trajectories |
 | [05 Lagrange](experiments/05_lagrange/README.md) | Equilibria, JPL periodic orbits, STM, Floquet multipliers, manifolds |
 | [06 Transfer](experiments/06_transfer/README.md) | Hohmann, bi-elliptic, plane changes, multibranch Lambert |
 | [07 Perturbations](experiments/07_perturbations/README.md) | J2, drag, third-body gravity, radiation pressure, ground tracks |
@@ -49,5 +49,5 @@ The optional Qt workbench accepts JSON configuration overrides, runs experiments
 | [09 Missions](experiments/09_missions/README.md) | Earth–Mars launch windows, C3, patched-conic cost, Pareto front |
 | [10 Relativity](experiments/10_relativity/README.md) | Mercury 1PN apsidal advance and refinement |
 
-- [First-run tutorial](docs/tutorials/first-run.md) · [Design specification](OrbitLab.md) · [Mathematical models](docs/mathematics/models.md) · [Numerical methods](docs/algorithms/methods.md) · [API](docs/architecture/api.md)
+- [First-run tutorial](docs/tutorials/first-run.md) · [Design specification](OrbitLab.md) · [Mathematical models](docs/mathematics/models.md) · [Kepler derivation](docs/mathematics/kepler.md) · [Time integration](docs/mathematics/integration.md) · [N-body dynamics](docs/mathematics/nbody.md) · [Chaos and return maps](docs/mathematics/chaos.md) · [Numerical methods](docs/algorithms/methods.md) · [API](docs/architecture/api.md)
 - [MIT license](LICENSE) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff)
