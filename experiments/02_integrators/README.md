@@ -30,7 +30,7 @@ century = orbitlab('integrators', struct('periods', 100, 'dt', 0.05));
 millennium = orbitlab('integrators', struct('periods', 1000, 'dt', 0.05));
 ```
 
-`make run LAB=integrators` runs the default 20-period circular comparison with nominal fixed step 0.045 TU. `make long-term` runs the 100- and 1,000-period configurations and the N-body benchmark. The opt-in `run_benchmarks('heavy')` also integrates 10,000 periods. The circular runs cap steps at 0.25 TU. Their RK45 run uses the adaptive controller with relative and absolute tolerances of `1e-9` and `1e-11`. Set `plot=false` for a data-only run or `theme='dark'` for a dark canvas. PNG is 2560 × 1600. All figures are saved under the timestamped run's `figures/` directory.
+`make run LAB=integrators` runs the default 20-period circular comparison with nominal fixed step 0.045 TU. `make long-term` runs the 100- and 1,000-period configurations and the N-body benchmark. The opt-in `run_benchmarks('heavy')` also integrates 10,000 periods. The circular runs cap steps at 0.25 TU. Their RK45 run uses the adaptive controller with relative and absolute tolerances of `1e-9` and `1e-11`. Set `plot=false` for a data-only run or `theme='dark'` for a dark canvas. PNG exports are 3200 px wide. All figures are saved under the timestamped run's `figures/` directory.
 
 | Figure | What to compare |
 | --- | --- |

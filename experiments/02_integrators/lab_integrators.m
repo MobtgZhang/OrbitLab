@@ -102,6 +102,7 @@ function view = stability_view(study,names)
   growth.x_limits = [0,3];
   growth.y_limits = [0.78,4.5];
   growth.y_ticks = [0.8,1,1.5,2,3,4];
+  growth.y_tick_labels = {'0.8','1','1.5','2','3','4'};
 
   curves = cell(1,3);
   step_sizes = [0.85,1.8,2.08];
@@ -120,8 +121,8 @@ function view = stability_view(study,names)
   y = cellfun(@(path) path(:,2),curves,'UniformOutput',false);
   portrait = method_view('','Verlet phase space across hω = 2','Position q','Scaled velocity v / ω', ...
       x,y,{'hω = 0.85','hω = 1.80','hω = 2.08'},'orbit',[4,1,5]);
-  portrait.series_style = {{'LineStyle','none','Marker','o','MarkerSize',3}, ...
-      {'LineStyle','none','Marker','o','MarkerSize',3},{'LineStyle','-','Marker','o','MarkerSize',4}};
+  portrait.series_style = {{'LineStyle','none','Marker','o','MarkerSize',3.3}, ...
+      {'LineStyle','none','Marker','x','MarkerSize',3.6},{'LineStyle','-','Marker','s','MarkerSize',5}};
   portrait.x_limits = [-0.54,0.75];
   portrait.y_limits = [-0.39,0.39];
   view = two_panels('stability',growth,portrait);
@@ -170,7 +171,7 @@ function view = periapsis_view(study,names)
   error_plot.x_limits = [-focus_window,focus_window];
   error_plot.y_ticks = 10.^(-14:3:1);
   view = struct('id','periapsis','panels',{{orbit,step,error_plot}}, ...
-                'panel_positions',[0.085,0.23,0.38,0.60;0.59,0.66,0.37,0.23;0.59,0.23,0.37,0.27]);
+                'panel_positions',[0.083,0.222,0.414,0.675;0.61,0.645,0.355,0.252;0.61,0.222,0.355,0.288]);
 endfunction
 
 function [view,motion] = orbital_view(data,names)
@@ -218,19 +219,19 @@ function specification = method_view(id,title_text,x_label,y_label,x,y,labels,ki
     specification.series_style{index} = {'LineStyle',dash{color},'LineWidth',1.9};
     if (numel(specification.x{index})<=8)
       specification.series_style{index} = [specification.series_style{index}, ...
-                                           {'Marker',markers{color},'MarkerSize',3.4}];
+                                           {'Marker',markers{color},'MarkerSize',4.3}];
     endif
   endfor
 endfunction
 
 function view = two_panels(id,left,right)
   view = struct('id',id,'panels',{{left,right}}, ...
-                'panel_positions',[0.085,0.24,0.37,0.65;0.59,0.24,0.37,0.65]);
+                'panel_positions',[0.082,0.222,0.403,0.675;0.585,0.222,0.38,0.675]);
 endfunction
 
 function view = attach_key(view)
   if (! isfield(view,'panels'))
-    view = struct('id',view.id,'panels',{{view}},'panel_positions',[0.085,0.24,0.875,0.65]);
+    view = struct('id',view.id,'panels',{{view}},'panel_positions',[0.083,0.222,0.882,0.675]);
   endif
   key_x = {};
   key_y = {};
@@ -261,12 +262,13 @@ function view = attach_key(view)
   key.color_indices = colors;
   key.reference_series = refs;
   key.annotations = notes;
-  key.annotation_size = 5.4;
+  key.annotation_size = 5.2;
   key.hide_frame = true;
   key.x_limits = [0,4];
   key.y_limits = [0,1.6];
   view.panels{end+1} = key;
-  view.panel_positions(end+1,:) = [0.095,0.025,0.86,0.12];
+  view.panel_positions(end+1,:) = [0.095,0.019,0.87,0.085];
+  view.canvas_aspect = 1.48;
 endfunction
 
 function data = log_values(data)
