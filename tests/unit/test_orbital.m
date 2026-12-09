@@ -6,6 +6,18 @@
 %! endfor
 
 %!test
+%! e = 1-1e-8;
+%! means = [1e-24,1e-18,1e-13,1e-11,1e-8];
+%! [anomaly,residual] = kepler_solver([-fliplr(means),0,means],e);
+%! positive = anomaly(7:end);
+%! reconstructed = (1-e)*positive + e*(positive.^3/6-positive.^5/120+positive.^7/5040);
+%! assert(max(abs(reconstructed./means-1))<1e-11);
+%! assert(max(abs(residual(7:end))./means)<1e-13);
+%! assert(anomaly(1:5),-fliplr(positive));
+%! assert(all(diff(anomaly)>0));
+%! assert(kepler_solver(8*pi+0.2,e),8*pi+kepler_solver(0.2,e),1e-13);
+
+%!test
 %! for e = [0,0.5,1,1.5]
 %!   for inclination = [0,0.4,pi]
 %!     input = struct('p',1.4,'e',e,'i',inclination,'raan',0.3,'argp',1.4,'nu',0.2);
