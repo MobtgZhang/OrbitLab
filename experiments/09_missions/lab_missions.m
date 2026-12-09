@@ -1,0 +1,33 @@
+function [data,metrics,views,motion] = lab_missions(config)
+  constants = orbit_constants();
+  earth = read_ephemeris(config.earth_file);
+  mars = read_ephemeris(config.mars_file);
+  data = mission_scan(earth,mars,config.departures,config.flight_days,constants);
+  departure = data.departures-data.departures(1);
+  date_label = sprintf('Departure [days after JD %.1f TDB]',data.departures(1));
+  [~,numerical_order] = sort(data.arrivals(data.pareto));
+  flights = data.arrivals-data.departures;
+  front_x = flights(data.pareto); front_x = front_x(numerical_order);
+  front_y = data.budget(data.pareto); front_y = front_y(numerical_order);
+  reference_dates = linspace(data.best_departure,data.best_arrival,rows(data.trajectory)).';
+  earth_track = interpolate_ephemeris(earth,reference_dates)/constants.au_km;
+  mars_track = interpolate_ephemeris(mars,reference_dates)/constants.au_km;
+  tracks = {data.trajectory/constants.au_km,earth_track,mars_track};
+  labels = {'Lambert arc','Earth','Mars'};
+  coord = @(column) cellfun(@(track) track(:,column),tracks,'UniformOutput',false);
+  views = {map_view('porkchop','Earth-Mars prograde departure C3','Departure', 'Flight time [day]', ...
+                    departure,data.flight_days,data.c3,'C3 [km^2/s^2]','contour'), ...
+           map_view('arrival','Earth-Mars arrival hyperbolic excess speed',date_label,'Flight time [day]', ...
+                    departure,data.flight_days,data.arrival_speed,'Arrival v-infinity [km/s]','contour'), ...
+           line_view('pareto','Patched-conic Earth-Mars Pareto options','Flight time [day]','Parking-orbit delta-v [km/s]', ...
+                     {flights(:),front_x},{data.budget(:),front_y},{'Evaluated transfers','Non-dominated'},'points'), ...
+           line_view('trajectory','Minimum parking-orbit delta-v transfer: heliocentric J2000 ecliptic','x [AU]','y [AU]', ...
+                     coord(1),coord(2),labels,'orbit3')};
+  views{1}.xlabel = date_label;
+  views{4}.z = coord(3);
+  metrics = struct('departure_jd_tdb',data.best_departure,'arrival_jd_tdb',data.best_arrival, ...
+                   'minimum_parking_orbit_delta_v_km_s',data.budget(data.best_index), ...
+                   'best_c3_km2_s2',data.c3(data.best_index),'pareto_count',nnz(data.pareto), ...
+                   'solutions',nnz(isfinite(data.budget)),'maximum_relative_endpoint_error',max(data.endpoint_error(:)));
+  motion = motion_view(data.trajectory_t/86400,tracks,labels,'Heliocentric Ecliptic J2000','AU','day');
+endfunction
