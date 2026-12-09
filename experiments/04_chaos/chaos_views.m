@@ -23,8 +23,10 @@ function views = figure_eight(data)
     frame.y_limits = [-.57,.57];
     frame.x_ticks = -1:1;
     frame.y_ticks = [-.5,0,.5];
-    if (index>1), frame.ylabel = ''; endif
-    if (index>1), frame.x_ticks = []; endif
+    if (index>1)
+      frame.ylabel = '';
+      frame.y_ticks = [];
+    endif
     frames{index} = frame;
   endfor
   distance = trace('Cyclic exchange of pair distances','Time / period','Distance [DU]', ...
@@ -46,7 +48,9 @@ function views = figure_eight(data)
   closure.y_limits = [1e-12,1e-6];
   closure.y_ticks = 10.^[-12,-10,-8,-6];
   plate = panels('figure_eight',[frames,{distance,closure}], ...
-             [.093,.520,.49,.334;.683,.706,.275,.142;.683,.481,.275,.142;.093,.13,.515,.22;.715,.13,.241,.22]);
+             [.082,.520,.273,.348;.384,.520,.273,.348;.686,.520,.273,.348; ...
+              .082,.112,.474,.286;.673,.112,.286,.286]);
+  plate.canvas_aspect = 1.48;
   plate.shared_key = key({'Body A','Body B','Body C'},[1,2,3], ...
                          {filled_mark('o',5),filled_mark('s',5),filled_mark('d',5)});
   views = {plate};
@@ -92,9 +96,9 @@ function views = section_view(data)
   [x,y] = coordinates(family);
   colors = [4,1,6,4,1,6,4,2,1,6,4,1,6,3,3,3,3,3,3];
   styles = repmat({mark('.',4.2)},size(colors));
-  styles{highlighted} = mark('.',7);
+  styles{highlighted} = mark('.',8);
   full = trace('Return map at fixed C_J = 3.05','x at crossing [DU]','v_x at crossing [DU/TU]',x,y,colors,styles);
-  full.series_strength = [.72*ones(1,7),1,.72*ones(1,5),ones(1,6)];
+  full.series_strength = [.88*ones(1,7),1,.88*ones(1,5),ones(1,6)];
   full.hide_grid = true;
   inset = full;
   inset.title = 'Lunar return curves at C_J = 3.05';
@@ -117,7 +121,8 @@ function views = section_view(data)
   orbit.annotations = note([moon,.024],'Moon',3);
   full.title = 'Full return map';
   orbit.xlabel = '';
-  section = panels('section',{inset,orbit,full},[.102,.14,.43,.72;.650,.58,.302,.29;.650,.14,.302,.27]);
+  section = panels('section',{inset,orbit,full},[.083,.116,.470,.753;.650,.585,.313,.285;.650,.116,.313,.334]);
+  section.canvas_aspect = 1.44;
   section.shared_key = key({'Lunar seed family','Highlighted seed','Other seeds'},[1,2,3], ...
                            {mark('.',5),mark('.',7),mark('.',5)});
   views = {section};
@@ -169,9 +174,12 @@ function views = atlas_views(study)
     values(!masks{index}) = 2;
     changes{index} = classified(zoom,titles{index},values,labels_change,[4,5,4],[.24,1,.07]);
     changes{index}.x_ticks = [.92,.97,1.02];
-    if (index>1), changes{index}.ylabel = ''; endif
+    if (index>1)
+      changes{index}.ylabel = '';
+      changes{index}.y_ticks = [];
+    endif
   endfor
-  comparison = panels('refinement',changes,[.097,.18,.231,.66;.400,.18,.238,.66;.707,.18,.244,.66]);
+  comparison = panels('refinement',changes,[.081,.119,.265,.75;.389,.119,.265,.75;.697,.119,.265,.75]);
   comparison.shared_key = key(labels_change,[4,5,4],repmat({filled_mark('s',5)},1,3));
   comparison.shared_key.strengths = [.24,1,.07];
   fractions = study.neighbor_counts(:,1)./study.neighbor_counts(:,2);
@@ -268,8 +276,8 @@ endfunction
 
 function view = panels(id,children,positions)
   for index = 1:numel(children)
-    children{index}.font_size = 7;
-    children{index}.title_size = 8;
+    children{index}.font_size = 6.7;
+    children{index}.title_size = 7.7;
     children{index}.annotation_size = 6;
   endfor
   view = struct('id',id,'title',strrep(id,'_',' '),'panels',{children},'panel_positions',positions);

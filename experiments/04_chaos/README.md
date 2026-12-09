@@ -11,7 +11,7 @@ make run LAB=chaos
 octave-cli --quiet --eval "startup; orbitlab('chaos', struct('theme','dark','formats',{{'png','svg','pdf'}},'animate',true,'frames',72));"
 ```
 
-PNG output is 2560 × 1600. Exports and their numerical archive live under `results/chaos/<run_id>/`. FFmpeg is required for MP4 export. The bundled JPL mass ratio and figure-eight initial conditions are available offline. The default scan uses a 241 × 241 overview and a separately sampled 177 × 177 lunar zoom. Only the zoom is rerun with half the integration step. For a quicker preview, use `struct('grid',65,'zoom_grid',49,'section_horizon',30)`. The neighboring-orbit plate is emitted when the scan supplies a pair whose terminal labels agree on both batch grids and both adaptive refinements.
+PNG exports are 3200 px wide. Exports and their numerical archive live under `results/chaos/<run_id>/`. FFmpeg is required for MP4 export. The bundled JPL mass ratio and figure-eight initial conditions are available offline. The default scan uses a 241 × 241 overview and a separately sampled 177 × 177 lunar zoom. Only the zoom is rerun with half the integration step. For a quicker preview, use `struct('grid',65,'zoom_grid',49,'section_horizon',30)`. The neighboring-orbit plate is emitted when the scan supplies a pair whose terminal labels agree on both batch grids and both adaptive refinements.
 
 ## Read the figures
 
