@@ -1,2 +1,7 @@
+# OrbitLab MATLAB/Octave project
+*.asv
+octave-workspace
+
+# Local planning and commit preparation
 /.plans/
 /push.sh
