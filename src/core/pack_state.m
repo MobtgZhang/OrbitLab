@@ -1,0 +1,9 @@
+function state = pack_state(position, velocity)
+  if (! isnumeric(position) || ! isnumeric(velocity) || ! isreal(position) || ...
+      ! isreal(velocity) || columns(position) != 3 || isempty(position) || ...
+      ! isequal(size(position), size(velocity)) || ...
+      ! all(isfinite([position(:); velocity(:)])))
+    error('OrbitLab:InvalidState', 'Positions and velocities must be finite real N-by-3 arrays');
+  endif
+  state = [reshape(position.', [], 1); reshape(velocity.', [], 1)];
+endfunction

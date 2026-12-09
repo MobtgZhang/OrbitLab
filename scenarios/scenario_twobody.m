@@ -1,0 +1,6 @@
+function system = scenario_twobody(eccentricity)
+  if (nargin == 0), eccentricity = 0; endif
+  system = struct('name','Kepler orbit','model','twobody','positions',[1,0,0], ...
+                  'velocities',[0,sqrt(1+eccentricity),0],'params',struct('gm',1), ...
+                  'units','normalized (periapsis=1, GM=1)','frame','central_inertial');
+endfunction
