@@ -12,5 +12,6 @@ function axes_handle = plot_orbits(result,theme_name)
                             sprintf('x [%s]',system.units),sprintf('y [%s]',system.units), ...
                             coordinates{1},coordinates{2},labels,'orbit3');
   specification.z = coordinates{3};
-  axes_handle = render_view(gcf(),specification,theme(theme_name));
+  handles = render_view(gcf(),specification,theme(theme_name));
+  axes_handle = handles(1);
 endfunction

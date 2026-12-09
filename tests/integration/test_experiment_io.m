@@ -8,7 +8,7 @@
 %! assert(metadata.status,'success');
 %! assert(metadata.figure_count,12);
 %! image = imread(fullfile(first.directory,'figures','conics.png'));
-%! assert(size(image),[1600,2560,3]);
+%! assert(size(image),[2000,3200,3]);
 %! assert(reshape(image(1,1,:),1,3),uint8([11,20,36]));
 %! assert(exist(fullfile(first.directory,'figures','conics.svg'),'file'),2);
 %! assert(exist(fullfile(first.directory,'figures','conics.pdf'),'file'),2);

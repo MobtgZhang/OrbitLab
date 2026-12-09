@@ -4,13 +4,19 @@ function export_views(specifications, directory, config)
   palette = theme(config.theme);
   for index = 1:numel(specifications)
     specification = project_static(specifications{index});
+    canvas = [3200,2000];
+    if (isfield(specification,'canvas_aspect'))
+      canvas(2) = round(canvas(1)/specification.canvas_aspect);
+    endif
+    paper = canvas/312.5;
+    set(figure_handle,'Position',[50,50,100*paper],'PaperSize',paper,'PaperPosition',[0,0,paper]);
     render_view(figure_handle,specification,palette);
     for format = config.formats(:).'
       extension = format{1};
       filename = fullfile(directory,[specification.id,'.',extension]);
       switch extension
         case 'png'
-          print(figure_handle,filename,'-dpngcairo','-S2560,1600');
+          export_png(figure_handle,filename,canvas,paper);
         case 'svg'
           print(figure_handle,filename,'-dsvg');
         case 'pdf'
@@ -20,6 +26,21 @@ function export_views(specifications, directory, config)
       endswitch
     endfor
   endfor
+endfunction
+
+function export_png(figure_handle,filename,canvas,paper)
+  lines = findobj(figure_handle,'Type','line');
+  widths = get(lines,{'LineWidth'});
+  scale = canvas(1)/(72*paper(1));
+  unwind_protect
+    if (!isempty(lines))
+      set(lines,{'LineWidth'},num2cell(scale*cell2mat(widths)));
+    endif
+    print(figure_handle,filename,'-dpngcairo',sprintf('-S%d,%d',canvas));
+  unwind_protect_cleanup
+    remaining = ishandle(lines);
+    if (any(remaining)), set(lines(remaining),{'LineWidth'},widths(remaining)); endif
+  end_unwind_protect
 endfunction
 
 function export_pdf(figure_handle,filename,specification)
@@ -86,6 +107,9 @@ function specification = project_orbit(specification)
   if (isfield(specification,'projection_unit'))
     specification.xlabel = ['Screen x [',specification.projection_unit,']'];
     specification.ylabel = ['Screen y [',specification.projection_unit,']'];
+  endif
+  if (isfield(specification,'projected_x_ticks'))
+    specification.x_ticks = specification.projected_x_ticks;
   endif
 endfunction
 
