@@ -30,9 +30,15 @@ function video = animate_motion(motion,output,config)
     track = tracks{index};
     color = palette.colors(1+mod(index-1,rows(palette.colors)),:);
     pale = (color+2*palette.background)/3;
-    plot3(axes_handle,track(:,1),track(:,2),track(:,3),'Color',pale,'LineWidth',1.1);
-    object(index) = plot3(axes_handle,track(1,1),track(1,2),track(1,3),'o', ...
-                          'Color',color,'MarkerFaceColor',color,'MarkerSize',7);
+    trail_style = {'Color',pale,'LineWidth',1.1};
+    marker_style = {'Color',color,'MarkerFaceColor',color,'MarkerSize',7};
+    if (numel(dimensions)==3)
+      plot3(axes_handle,track(:,1),track(:,2),track(:,3),trail_style{:});
+      object(index) = plot3(axes_handle,track(1,1),track(1,2),track(1,3),'o',marker_style{:});
+    else
+      plot(axes_handle,track(:,1),track(:,2),trail_style{:});
+      object(index) = plot(axes_handle,track(1,1),track(1,2),'o',marker_style{:});
+    endif
   endfor
   xlabel(axes_handle,sprintf('x [%s]',motion.units),'Interpreter','none');
   ylabel(axes_handle,sprintf('y [%s]',motion.units),'Interpreter','none');
@@ -47,6 +53,7 @@ function video = animate_motion(motion,output,config)
   lower -= padding; upper += padding;
   xlim(axes_handle,[lower(1),upper(1)]); ylim(axes_handle,[lower(2),upper(2)]);
   if (numel(dimensions)==3), zlim(axes_handle,[lower(3),upper(3)]); else, view(axes_handle,2); endif
+  set(axes_handle,'Position',[0.12,0.16,0.55,0.69]);
   indices = round(linspace(1,numel(motion.t),config.frames));
   [~,name] = fileparts(output);
   time_unit = 'TU';
@@ -55,11 +62,12 @@ function video = animate_motion(motion,output,config)
     sample = indices(frame);
     for index = 1:numel(tracks)
       point = tracks{index}(sample,:);
-      set(object(index),'XData',point(1),'YData',point(2),'ZData',point(3));
+      set(object(index),'XData',point(1),'YData',point(2));
+      if (numel(dimensions)==3), set(object(index),'ZData',point(3)); endif
     endfor
     title(axes_handle,sprintf('%s | %s | t = %.3g %s',name,motion.frame,motion.t(sample),time_unit), ...
           'Color',palette.ink,'Interpreter','none','FontSize',12);
-    print(figure_handle,fullfile(directory,sprintf('frame_%05d.png',frame)),'-dpng','-r70');
+    print(figure_handle,fullfile(directory,sprintf('frame_%05d.png',frame)),'-dpngcairo','-S720,450');
   endfor
   video = output;
   command = sprintf(['ffmpeg -v error -nostdin -y -framerate %.12g -start_number 1 -i %s ', ...

@@ -54,7 +54,7 @@ function window = orbitlab_workbench()
     if (isempty(current)), return; endif
     specification = current.views{get(view_select,'Value')};
     palette = theme(current.metadata.config.theme);
-    if (ishandle(display_axes)), delete(display_axes); endif
+    delete(display_axes(ishandle(display_axes)));
     display_axes = render_view(window,specification,palette,[0.35,0.14,0.55,0.64]);
   endfunction
 
