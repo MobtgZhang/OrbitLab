@@ -5,6 +5,8 @@ function data = nbody_scaling(sizes, repeats, angles, cluster)
   memory = timing;
   tree_error = zeros(numel(sizes),numel(angles));
   tree_time = tree_error;
+  tree_p90 = tree_error;
+  tree_balance = tree_error;
   for row = 1:numel(sizes)
     bodies = sizes(row);
     position = randn(bodies,3);
@@ -15,14 +17,17 @@ function data = nbody_scaling(sizes, repeats, angles, cluster)
                                         struct('method',methods{method},'theta',0.55,'block_size',32));
     endfor
     for index = 1:numel(angles)
-      [tree_time(row,index),tree_error(row,index)] = measure(position,masses,accurate,repeats, ...
-                                        struct('method','tree','theta',angles(index)));
+      [tree_time(row,index),tree_error(row,index),approximate] = measure(position,masses,accurate,repeats, ...
+                                                struct('method','tree','theta',angles(index)));
+      local = sort(vecnorm(approximate-accurate,2,2)./max(realmin,vecnorm(accurate,2,2)));
+      tree_p90(row,index) = local(ceil(0.9*bodies));
+      tree_balance(row,index) = norm(masses.'*approximate)/sum(masses.*vecnorm(accurate,2,2));
     endfor
     memory(row,:) = 8*[4*bodies,5*bodies^2,5*bodies*min(bodies,32),NaN];
   endfor
   data = struct('sizes',sizes(:),'methods',{methods},'time',timing,'relative_error',error_value, ...
                 'working_array_bytes_estimate',memory,'theta',angles(:),'tree_time',tree_time, ...
-                'tree_error',tree_error,'repeats',repeats);
+                'tree_error',tree_error,'tree_p90',tree_p90,'tree_balance',tree_balance,'repeats',repeats);
   if (nargin >= 4), data.sampling = sampling_study(cluster,repeats); endif
 endfunction
 
@@ -60,7 +65,7 @@ function study = sampling_study(system,repeats)
                  'endpoint_difference',endpoint_difference);
 endfunction
 
-function [seconds,relative] = measure(position,masses,accurate,repeats,options)
+function [seconds,relative,computed] = measure(position,masses,accurate,repeats,options)
   timings = zeros(repeats,1);
   for repeat = 1:repeats
     start = tic();
