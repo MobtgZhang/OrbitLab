@@ -1,0 +1,19 @@
+name: Octave verification
+on:
+  push:
+  pull_request:
+jobs:
+  headless:
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y octave gnuplot-nox ghostscript fonts-dejavu-core git make
+      - uses: actions/checkout@v4
+      - run: octave-cli --version
+      - run: make test
+      - run: make demos
