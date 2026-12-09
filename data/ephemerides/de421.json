@@ -1,0 +1,112 @@
+{
+  "source": "NASA/JPL DE421, via skyfield-data 7.0.0",
+  "source_url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/a_old_versions/de421.bsp",
+  "kernel_sha256": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+  "generated_utc": "2026-12-09T05:12:54+00:00",
+  "jplephem": "2.24",
+  "center": "Sun (10)",
+  "frame": "Ecliptic J2000, obliquity 84381.448 arcsec",
+  "time_scale": "TDB",
+  "units": "km and km/s",
+  "files": {
+    "earth.csv": {
+      "target": 399,
+      "dates_jd_tdb": [
+        2459001.5,
+        2459617.5
+      ],
+      "step_days": 4,
+      "sha256": "0bbcb8aac8b7ed9338b876c67ac0e5c7d9f82b1f56f91818841dce1b5b6ce1eb"
+    },
+    "mars.csv": {
+      "target": 499,
+      "dates_jd_tdb": [
+        2459001.5,
+        2459617.5
+      ],
+      "step_days": 4,
+      "sha256": "f928281242e87e776456484fd1a9ed1865f89696bfebfacdd7dec8932185e87e"
+    },
+    "earth_reference.csv": {
+      "target": 399,
+      "dates_jd_tdb": [
+        2459003.5,
+        2459619.5
+      ],
+      "step_days": 4,
+      "sha256": "e5b945843159c0467bce0b8a18e99245da4effa0c7056b7a579c2addb5effba5"
+    },
+    "mars_reference.csv": {
+      "target": 499,
+      "dates_jd_tdb": [
+        2459003.5,
+        2459619.5
+      ],
+      "step_days": 4,
+      "sha256": "570d488434e5863cf3090d745e6977b4695ae8c1b3c6157a820d107089176f7f"
+    },
+    "mercury.csv": {
+      "target": 199,
+      "dates_jd_tdb": [
+        2459001.5,
+        2459001.5
+      ],
+      "step_days": 0,
+      "sha256": "69c46e399c4e90f9f84100d23fbefd0e23e027c040430cd6e0afde8707aa088f"
+    },
+    "venus.csv": {
+      "target": 299,
+      "dates_jd_tdb": [
+        2459001.5,
+        2459001.5
+      ],
+      "step_days": 0,
+      "sha256": "9be90e2ab880154e843623bd95be9e38ab5d9e32502b8fcede9a3861a380d9a6"
+    },
+    "moon.csv": {
+      "target": 301,
+      "dates_jd_tdb": [
+        2459001.5,
+        2459001.5
+      ],
+      "step_days": 0,
+      "sha256": "c3d9af6dc89efddd5b6ccf0e7865012b6f0bfad5da9c8ea9bd4a4ff49ff8cd64"
+    },
+    "jupiter_barycenter.csv": {
+      "target": 5,
+      "dates_jd_tdb": [
+        2459001.5,
+        2459001.5
+      ],
+      "step_days": 0,
+      "sha256": "e9a9a4cd47c9badcf59b051879f8a64bc779847d189f377161f3ff3ac016b07c"
+    },
+    "saturn_barycenter.csv": {
+      "target": 6,
+      "dates_jd_tdb": [
+        2459001.5,
+        2459001.5
+      ],
+      "step_days": 0,
+      "sha256": "9cf75b3cdf645657844e43f3ac81fe232599c5b4aa99a17b976e311c0fe19c33"
+    },
+    "uranus_barycenter.csv": {
+      "target": 7,
+      "dates_jd_tdb": [
+        2459001.5,
+        2459001.5
+      ],
+      "step_days": 0,
+      "sha256": "e2b952caaa13a5f5b0f75ada0f8d1cd405274b36a1557e63513401e8e544b9e0"
+    },
+    "neptune_barycenter.csv": {
+      "target": 8,
+      "dates_jd_tdb": [
+        2459001.5,
+        2459001.5
+      ],
+      "step_days": 0,
+      "sha256": "fe4d4c3b6ee8fa40f8f0f340e7d9fea21bb61e6758a4ab6386522b2913a64b88"
+    }
+  }
+}

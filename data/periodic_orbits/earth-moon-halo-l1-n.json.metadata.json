@@ -1,0 +1,13 @@
+{
+  "source": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api",
+  "timestamp": "2026-12-09T05:12:55Z",
+  "sha256": "04aeca5a3a84f09e37fd78e3dacc975138790f9521624084ecc5faf819715d1b",
+  "parameters": [
+    "sys=earth-moon",
+    "family=halo",
+    "libr=1",
+    "periodmin=2.72",
+    "periodmax=2.73",
+    "branch=N"
+  ]
+}

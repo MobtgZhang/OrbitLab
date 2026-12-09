@@ -1,0 +1,12 @@
+{
+  "source": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api",
+  "timestamp": "2026-12-09T05:12:55Z",
+  "sha256": "a25f126b033610804e3fc9dc798273a1d3f3c4aa2cef834c40126665c66d1add",
+  "parameters": [
+    "sys=earth-moon",
+    "family=lyapunov",
+    "libr=1",
+    "periodmin=2.70",
+    "periodmax=2.72"
+  ]
+}
