@@ -62,7 +62,8 @@ function views = binary_views(run,study)
   momentum.x_limits = residual.x_limits;
   residual.xlabel = '';
   conservation = panels('conservation',{measured,residual,momentum}, ...
-                         [0.08,0.15,0.39,0.69;0.59,0.58,0.36,0.26;0.59,0.15,0.36,0.30]);
+                         [0.083,0.12,0.405,0.752;0.602,0.58,0.362,0.295;0.602,0.12,0.362,0.33]);
+  conservation.canvas_aspect = 1.43;
   conservation.shared_key = make_key(momentum,{'Angular momentum','Linear momentum','Center of mass'});
   views = {binary_orbit,conservation};
 endfunction
@@ -122,7 +123,8 @@ function views = solar_views(data)
                          {},'semilogy');
   tolerance.series_style = radial.series_style;
   tolerance.y_ticks = 10.^(-12:3:6);
-  lunar = panels('lunar',{lunar_map,radial,tolerance},[0.07,0.13,0.46,0.71;0.62,0.61,0.33,0.23;0.62,0.13,0.33,0.32]);
+  lunar = panels('lunar',{lunar_map,radial,tolerance},[0.077,0.12,0.427,0.756;0.607,0.583,0.354,0.294;0.607,0.12,0.354,0.33]);
+  lunar.canvas_aspect = 1.43;
   lunar.shared_key = make_key(radial,{'Full model','Isolated pair'});
   views = {solar,comparison,lunar};
 endfunction
@@ -314,8 +316,9 @@ function views = cluster_views(run,study)
                     [study.virial_ratio,ones(size(run.t))],{});
   ratio.series_style = {{'LineWidth',2},{'LineStyle','--','LineWidth',1}};
   ratio.annotations = note([0.5,1],'Virial balance',2,'left','bottom');
-  top = [linspace(0.06,0.69,numel(index)).',repmat([0.59,0.25,0.33],numel(index),1)];
-  collapse = panels('cluster',[snapshots,{half_mass,ratio}],[top;0.08,0.12,0.52,0.32;0.69,0.12,0.26,0.32]);
+  top = [linspace(0.079,0.694,numel(index)).',repmat([0.542,0.270,0.381],numel(index),1)];
+  collapse = panels('cluster',[snapshots,{half_mass,ratio}],[top;0.083,0.108,0.518,0.315;0.698,0.108,0.266,0.315]);
+  collapse.canvas_aspect = 1.36;
 
   radius = line_view('','Change one parameter at a time','Time [TU]','Half-mass radius [DU]', ...
                      run.t,[study.radii(:,2),study.fine_radii(:,2),study.smooth_radii(:,2)], ...
@@ -336,7 +339,7 @@ function views = cluster_views(run,study)
   conservation.y_limits = [5e-15,2*max(conservation.y{1})];
   conservation.y_ticks = 10.^(-14:2:-4);
   softening = panels('softening',{radius,delta,conservation}, ...
-                      [0.08,0.57,0.43,0.26;0.08,0.14,0.43,0.30;0.61,0.14,0.34,0.69]);
+                      [0.106,0.58,0.392,0.25;0.106,0.14,0.392,0.29;0.638,0.14,0.312,0.69]);
   softening.shared_key = make_key(radius,{'Baseline','Half the step','Double the softening'});
   views = {collapse,softening};
 endfunction
@@ -350,8 +353,10 @@ function views = force_views(study)
   if (numel(study.sizes)<=6)
     timing.x_ticks = study.sizes;
     memory.x_ticks = study.sizes;
+    timing.x_tick_labels = arrayfun(@(count) sprintf('%d',count),study.sizes,'UniformOutput',false);
+    memory.x_tick_labels = timing.x_tick_labels;
   endif
-  scaling = panels('scaling',{timing,memory},[0.08,0.15,0.39,0.68;0.57,0.15,0.38,0.68]);
+  scaling = panels('scaling',{timing,memory},[0.108,0.15,0.365,0.68;0.591,0.15,0.359,0.68]);
   scaling.shared_key = make_key(timing,{'Direct','Vectorized','Blocked','Octree'});
 
   labels = arrayfun(@(count) sprintf('N = %d',count),study.sizes,'UniformOutput',false);

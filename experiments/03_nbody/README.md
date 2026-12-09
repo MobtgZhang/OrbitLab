@@ -9,7 +9,7 @@ make run LAB=nbody
 octave-cli --quiet --eval "startup; orbitlab('nbody',struct('theme','dark','formats',{{'png','svg','pdf'}},'animate',true));"
 ```
 
-Each run writes configuration, source metadata, metrics, states and figures to `results/nbody/<run_id>/`. PNG exports are 2560 × 1600 and SVG and PDF retain vector geometry. The static binary and lunar views use equal-scale orthographic screen coordinates. Their Qt workbench counterparts retain all three physical coordinates. The optional FFmpeg animation shows the inner Solar System in the barycentric Ecliptic J2000 frame.
+Each run writes configuration, source metadata, metrics, states and figures to `results/nbody/<run_id>/`. PNG exports are 3200 px wide, and SVG and PDF retain vector geometry. The static binary and lunar views use equal-scale orthographic screen coordinates. Their Qt workbench counterparts retain all three physical coordinates. The optional FFmpeg animation shows the inner Solar System in the barycentric Ecliptic J2000 frame.
 
 | Setting | Default | Role |
 | --- | --- | --- |
