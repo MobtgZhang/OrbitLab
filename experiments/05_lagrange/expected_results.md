@@ -1,10 +1,23 @@
-# Lagrange Verification
+# Lagrange Lab 数值验收
 
-| Check | Reference run | Acceptance |
+下表为 GNU Octave 11.1.0 的默认参考运行；阈值用于判定科学结论是否重现，不要求不同环境逐位相同。
+
+| 检查 | 参考运行 | 验收 |
 | --- | ---: | ---: |
-| Norm of equilibrium residual | `2.00e-15` | `< 1e-10` |
-| Northern L1 Halo state closure | `1.16e-14` | `< 1e-7` |
-| Planar L1 Lyapunov state closure | `8.63e-13` | `< 1e-7` |
-| Halo Jacobi drift | `2.66e-15` | Small relative to the catalog comparison tolerance |
+| 五平衡点最大向量场残差 | `2.00e-15` | `< 1e-10` |
+| L4 数值谱对解析根的最大最近距离（含重根） | `2.21e-8` | `< 1e-6` |
+| Halo / Lyapunov 一周期六维闭合误差 | `1.16e-14` / `8.63e-13` | 各 `< 1e-7` |
+| 7 条 Halo 的最大闭合误差 | `3.79e-11` | `< 1e-7` |
+| Halo / Lyapunov 的一圈 Jacobi 漂移 | `2.18e-14` / `1.33e-15` | 各 `< 1e-9` |
+| 两条参考轨道对 JPL 的周期 / Jacobi 差 | `0` / 最大 `4.44e-15` | 各 `< 1e-7` / `< 1e-8` |
+| 两条参考轨道对 JPL 的实双曲对稳定性指数差 | `1.96e-11` / `4.74e-9` | 各 `< 1e-5` |
+| Halo 族最大辛形式缺陷 / 实双曲对互反缺陷 | `4.97e-11` / `9.64e-12` | 各 `< 1e-6` |
+| STM 中心差分最小误差（无穷范数） | `1.16e-10` | `< 1e-8` |
+| 流形首交数 / 播种分支数 | `40 / 48`（两侧各 20 次） | 命中状态满足其截面方程，默认左右均有命中 |
+| 有限流形分支相对 Halo 的最大 Jacobi 误差 | `3.06e-9` | `< 1e-7` |
 
-The regression suite checks the Halo period against the JPL sample, the Jacobi value to `1e-8`, and an independent perturbed trajectory against the STM to `2e-11`. The triangular points are spectrally stable at the default Earth–Moon mass ratio. The ideal critical mass ratio is `0.0385208965`.
+- 地月的 $C_1=3.1883411177>C_2=3.1721604610$。在亏量 $10^{-6}$ 时，两条颈的数值半宽已接近平方根预测；亏量 $10^{-2}$ 时，实际半宽比预测分别宽 3.6% 和 8.2%。
+- 将 Halo 的 $z_0$ 从 0.15236 降到 0.11636 DU，周期由 2.72964 增至约 2.78688 TU，谱半径由约 92.71 增至 364.22。平面参考轨道的谱半径约为 2619.2；这三个数量都是每周期的乘子模长，不是时间单位内的增长率。
+- 差分步长由 $10^{-3}$ 降至 $10^{-4}$ 时，前向误差约缩小 10 倍，中心误差约缩小 100 倍。继续减小 $h$ 并不保证更准；中心差分在 $h=10^{-6}$ 附近见到误差谷底。
+
+`make test` 中的 Lagrange 回归核对平方根律、分岔谱、目录对照、差分误差阶、流形时间方向及首交保存；默认输出目录中保留完整图、轨迹、容差和来源。

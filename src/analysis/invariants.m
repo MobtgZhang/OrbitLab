@@ -25,11 +25,7 @@ function output = invariants(result)
     case 'cr3bp'
       position = reshape(result.q, samples, 3);
       velocity = reshape(result.v, samples, 3);
-      mass = params.mass_ratio;
-      first = position + [mass,0,0];
-      second = position - [1-mass,0,0];
-      output.jacobi = sum(position(:,1:2).^2,2) + 2*(1-mass)./sqrt(sum(first.^2,2)) + ...
-                      2*mass./sqrt(sum(second.^2,2)) - sum(velocity.^2,2);
+      output.jacobi = cr3bp_jacobi([position,velocity],params.mass_ratio);
     case 'nbody'
       masses = system.masses(:);
       output.energy = sum(sum(result.v.^2,3).*masses.',2)/2;
